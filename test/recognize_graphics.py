@@ -5,35 +5,12 @@ from nnEasy.NeuralNetwork import *
 import nnEasy.NeuralNetwork as NeuralNetwork
 import math
 
-def show3():
-    global pixels
-    from keras.datasets import mnist
-    from keras.utils import to_categorical
-    from nnEasy.Optimizers import GradientDescent
-
-    (trainx, trainy), (test_x, test_y) = mnist.load_data()
-
-    trainx = trainx.reshape(trainx.shape[0], 784)
-    test_x = test_x.reshape(test_x.shape[0], 784)
-
-    trainy = to_categorical(trainy, num_classes=10)
-    test_y = to_categorical(test_y, num_classes=10)
-
-    trainx = trainx[0:60000]
-    trainy = trainy[0:60000]
-
-    trainx = trainx.astype(np.float32) / 255.0
-    test_x = test_x.astype(np.float32) / 255.0
-
-    trainx = trainx.reshape(60000,28,28)
-    pixels = trainx[7]
-
 pygame.init()
 
 window = pygame.display.set_mode((1000, 1000))
 screen = pygame.surface.Surface((980, 980))
 
-with open("mnistnums.Tnet", "rb") as file:
+with open("10000.Tnet", "rb") as file:
     layers = pickle.loads(file.read())
 
 Done = False
@@ -44,8 +21,6 @@ pixels = pixels.astype(np.float32)
 
 ind = 0
 out = 0
-
-#show3()
 
 while not Done:
     screen.fill((0, 0, 0))
