@@ -18,8 +18,8 @@ class ActivationReLU:
         return self.output
 
 class ActivationSoftmax:
-    def forward(self, input):
-        exp_values = np.exp(input - np.max(input, axis=1, keepdims=True))
+    def forward(self, inpu):
+        exp_values = np.exp(inpu - np.max(inpu, axis=1, keepdims=True))
         normalized = exp_values / np.sum(exp_values, axis=1, keepdims=True)
         self.output = normalized
         return self.output

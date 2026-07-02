@@ -7,7 +7,7 @@ import math
 
 pygame.init()
 
-window = pygame.display.set_mode((1000, 1000))
+window = pygame.display.set_mode((500, 500))
 screen = pygame.surface.Surface((980, 980))
 
 with open("10000.Tnet", "rb") as file:
